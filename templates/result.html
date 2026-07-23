@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submission Results</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main class="container">
+        <h1 id="greeting-heading">Hello!</h1>
+        <div class="message-container">
+            <p id="message-content"></p>
+        </div>
+        <a href="/">Go Back</a>
+    </main>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const name = urlParams.get('username');
+        const message = urlParams.get('user_message');
+
+        // Populate DOM elements
+        const heading = document.getElementById('greeting-heading');
+        const messageContent = document.getElementById('message-content');
+
+        if (name) {
+            heading.textContent = `Hello, ${name}!`;
+        } else {
+            heading.textContent = 'Hello, Guest!';
+        }
+
+        if (message) {
+            messageContent.textContent = message;
+        } else {
+            messageContent.textContent = 'No message provided.';
+        }
+    </script>
+</body>
+</html>
